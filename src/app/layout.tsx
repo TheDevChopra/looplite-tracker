@@ -13,28 +13,51 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "LoopLite — Minimal Habit Tracking",
-  description: "Track your daily loops with precision and elegance. A premium, minimal habit tracker for those who value focus.",
-  keywords: ["habit tracker", "minimalist app", "productivity", "loop lite"],
-  authors: [{ name: "LoopLite Team" }],
+  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || "https://looplite.app"),
+  title: "LoopLite — Build Consistency Daily",
+  description: "A premium, minimalist habit tracker designed for focus and consistency.",
+  manifest: "/manifest.json",
+  icons: {
+    icon: "/icon-192x192.png",
+    apple: "/apple-icon.png",
+  },
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "black-translucent",
+    title: "LoopLite",
+    startupImage: [
+      "/icon-512x512.png"
+    ],
+  },
+  formatDetection: {
+    telephone: false,
+  },
   openGraph: {
-    title: "LoopLite — Minimal Habit Tracking",
-    description: "Track your daily loops with precision and elegance.",
+    title: "LoopLite — Build Consistency Daily",
+    description: "A premium, minimalist habit tracker designed for focus and consistency.",
     type: "website",
+    siteName: "LoopLite",
+    images: [{ url: "/og-image.png", width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "LoopLite — Build Consistency Daily",
+    description: "A premium, minimalist habit tracker designed for focus and consistency.",
+    images: ["/og-image.png"],
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#000000" },
-  ],
+  themeColor: "#000000",
   width: "device-width",
   initialScale: 1,
   maximumScale: 1,
+  userScalable: false,
+  viewportFit: "cover",
 };
 
 import { ThemeProvider } from "@/components/theme-provider";
+import { Toaster } from "@/components/ui/sonner";
 
 export default function RootLayout({
   children,
@@ -47,7 +70,10 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
       suppressHydrationWarning
     >
-      <body className="min-h-full flex flex-col selection:bg-black selection:text-white dark:selection:bg-white dark:selection:text-black transition-colors duration-300">
+      <body 
+        className="min-h-full flex flex-col selection:bg-black selection:text-white dark:selection:bg-white dark:selection:text-black transition-colors duration-300"
+        suppressHydrationWarning
+      >
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
@@ -55,6 +81,7 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           {children}
+          <Toaster position="top-center" expand={false} richColors />
         </ThemeProvider>
       </body>
     </html>

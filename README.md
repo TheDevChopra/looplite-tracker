@@ -1,36 +1,52 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# LoopLite ⚡️
+
+A premium, minimalist habit tracker designed for absolute focus and consistency. Built with Next.js 15, Tailwind CSS, and Framer Motion.
+
+![LoopLite Showcase](./public/og-image.png)
+
+## Overview
+
+LoopLite is a study in precision UI engineering. We stripped away the social features, the complex tagging systems, and the cluttered charts found in traditional habit trackers. What's left is a beautifully refined, high-performance progressive web app (PWA) that respects your privacy and your time.
+
+### Features
+
+- **Precision Tracking**: Mark your loops complete with a satisfying, tactile spring animation.
+- **Streak Mechanics**: Visual indicators for your current and longest streaks.
+- **100% Private**: Your data never leaves your device. Everything is securely stored in your browser's local storage.
+- **PWA Ready**: Install LoopLite directly to your home screen. It works entirely offline with zero latency.
+- **Keyboard Navigation**: Press `N` for a new loop, `A` to view archives, and `1`/`2` to switch views.
+- **365-Day Consistency Map**: A beautiful GitHub-style activity graph for each habit.
+- **Apple-Grade UI**: Micro-interactions, dynamic skeletons, animated empty states, and subpixel-perfect typography.
+
+## Tech Stack
+
+- **Framework**: Next.js 15 (App Router)
+- **Styling**: Tailwind CSS (with custom tokens)
+- **Animations**: Framer Motion
+- **Icons**: Lucide React
+- **PWA**: `next-pwa`
 
 ## Getting Started
 
-First, run the development server:
+1. Clone the repository
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+3. Run the development server:
+   ```bash
+   npm run dev
+   ```
+4. Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+
+## Deployment
+
+LoopLite is optimized for Vercel deployment. Ensure you run the build command to generate the production service worker:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Privacy & Offline Use
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+LoopLite functions completely offline. If you clear your browser cache, your data will be permanently deleted. There is no cloud sync, meaning your habits are entirely your own.
